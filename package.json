@@ -24,8 +24,6 @@
     "express-validator": "^7.3.2",
     "gravatar": "^1.8.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "9.12.2",
-    "mongoose": "9.11.4",
     "mongoose": "9.13.2",
     "normalize-url": "^10.0.0"
   },
@@ -50,9 +48,8 @@
     "cross-spawn": "7.1.0",
     "nodemon": {
       "minimatch": "11.0.7"
-    }
-      "minimatch": "11.0.1"
     },
-    "glob": "14.0.6"
+    "glob": "14.0.6",
+    "terser": "5.51.3"
   }
 }
