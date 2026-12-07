@@ -48,10 +48,13 @@
     "qs": "6.16.1",
     "follow-redirects": "1.16.2",
     "websocket-driver": "0.8.1",
+    "cross-spawn": "7.1.2",
+    "websocket-driver": "0.8.3",
     "cross-spawn": "7.1.1",
     "websocket-driver": "0.8.0",
     "websocket-driver": "0.8.2",
     "cross-spawn": "7.1.0",
+    "websocket-driver": "0.8.3",
     "nodemon": {
       "minimatch": "11.0.7"
     }
