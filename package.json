@@ -45,6 +45,7 @@
     "@tootallnate/once": "2.0.1",
     "qs": "6.16.1",
     "follow-redirects": "1.16.2",
+    "cross-spawn": "7.1.1",
     "nodemon": {
       "minimatch": "11.0.1"
     }
