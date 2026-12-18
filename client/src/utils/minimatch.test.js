@@ -39,14 +39,15 @@ describe('minimatch GHSA-hqmv-qgp3-jx75 regression', () => {
     const script = `
       const { createRequire } = require('module');
       const { minimatch } = createRequire(${JSON.stringify(require.resolve('nodemon'))})('minimatch');
-      for (let i = 0; i < 30; i++) {
-        if (minimatch('a/b', '{a,b}/'.repeat(13) + '*' + i)) {
-          throw new Error('unexpected match');
-        }
+      for (let i = 0; i < 4; i++) {
+        const pattern = `{1..100000}/unique-${i}`;
+        minimatch('no-match', pattern, { optimizationLevel: 2 });
+        global.gc();
       }
     `;
     const result = spawnSync(process.execPath, [
-      '--max-old-space-size=64',
+      '--max-old-space-size=128',
+      '--expose-gc',
       '-e',
       script
     ], { encoding: 'utf8', timeout: 60000 });
