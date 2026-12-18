@@ -10,7 +10,7 @@ const shutdown = (error, origin) => {
 
   if (server && server.listening) {
     const timeout = setTimeout(() => process.exit(1), 10_000).unref();
-    server.close(() => { clearTimeout(timeout); process.exit(0); });
+    server.close(() => { clearTimeout(timeout); process.exit(1); });
   } else {
     process.exit(1);
   }
