@@ -16,7 +16,7 @@ describe('minimatch GHSA-g3hv-75wg-m249 regression', () => {
         braceExpandMax
       });
     } catch (error) {
-      expect(error).toBeInstanceOf(RangeError);
+      expect(error.name).toBe('RangeError');
       expect(error.message).toMatch(/too many patterns/);
       return;
     }
