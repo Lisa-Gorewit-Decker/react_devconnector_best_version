@@ -57,10 +57,15 @@
     "glob": {
       ".": "14.0.6",
       "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
+    },
+    "glob": {
+      ".": "14.0.6",
+      "minimatch": "11.0.10"
     },
     "test-exclude": {
       ".": "8.0.0",
-      "minimatch": "11.0.18"
+      "minimatch": "11.0.10"
     },
     "terser": "5.51.3"
   }
