@@ -31,4 +31,19 @@ describe('minimatch GHSA-g3hv-75wg-m249 regression', () => {
     expect(minimatch('.config/settings.js', '**/*.js', options)).toBe(true);
     expect(minimatch('client/src/App.css', '**/*.js', options)).toBe(false);
   });
+
+});
+
+describe('minimatch GHSA-3924-r96c-gp9w regression', () => {
+  test.each(['nodemon', 'glob'])('%s does not cache poisoned options', (parent) => {
+    const { minimatch } = createRequire(require.resolve(parent))('minimatch');
+    const options = JSON.parse('{"__proto__":{"nocase":true}}');
+    const pattern = `${parent}-cache-poisoning-regression.txt`;
+    const file = pattern.toUpperCase();
+
+    minimatch(file, pattern, options);
+
+    expect(minimatch(file, pattern)).toBe(false);
+    expect(minimatch(file, pattern, { nocase: true })).toBe(true);
+  });
 });
