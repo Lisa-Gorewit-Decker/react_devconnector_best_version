@@ -28,12 +28,18 @@ describe('serialize-javascript GHSA-gfhx-hw2g-v5hg regression', () => {
         f.toString = () => `function f(){ return 1 }//${endTag}`;
         function g() {}
         g.toString = () =>
-          'function g(x){ return x } > <img src=x onerror=alert(1)>';
+          'function g(x){ return x } /* > <img src=x onerror=alert(1)> */';
 
         const output = serialize({ a: { f }, g }, { space: 2 });
 
         expect(output).not.toMatch(/<\/script(?=[\t\n\f\r />]|$)/i);
         expect(output).toContain('\\u003C\\u002F');
+
+        const restored = runInNewContext(`(${output})`);
+        expect(typeof restored.a.f).toBe('function');
+        expect(typeof restored.g).toBe('function');
+        expect(restored.a.f()).toBe(1);
+        expect(restored.g('input')).toBe('input');
       }
     );
   });
