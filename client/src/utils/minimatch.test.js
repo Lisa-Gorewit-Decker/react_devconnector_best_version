@@ -8,10 +8,18 @@ describe('minimatch GHSA-g3hv-75wg-m249 regression', () => {
   test('bounds globparts amplification at optimization level 2', () => {
     const braceExpandMax = 16;
     const pattern = Array(8).fill('**/../a/b').join('/');
-    const matcher = new Minimatch(pattern, {
-      optimizationLevel: 2,
-      braceExpandMax
-    });
+    let matcher;
+
+    try {
+      matcher = new Minimatch(pattern, {
+        optimizationLevel: 2,
+        braceExpandMax
+      });
+    } catch (error) {
+      expect(error).toBeInstanceOf(RangeError);
+      expect(error.message).toMatch(/too many patterns/);
+      return;
+    }
 
     expect(matcher.globParts.length).toBeLessThanOrEqual(braceExpandMax);
   });

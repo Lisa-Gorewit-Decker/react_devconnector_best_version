@@ -57,6 +57,10 @@
       "minimatch": "11.0.7"
     },
     "glob": "14.0.6",
+    "test-exclude": {
+      ".": "8.0.0",
+      "minimatch": "11.0.18"
+    },
     "terser": "5.51.3"
   }
 }
